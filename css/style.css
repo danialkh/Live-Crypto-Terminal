@@ -1,0 +1,145 @@
+:root {
+    --bg: #0a0a0c;
+    --panel: rgba(20, 20, 25, 0.7);
+    --border: 1px solid rgba(255, 255, 255, 0.08);
+    --accent: #0ecb81;
+    --danger: #ef4444;
+    --text: #ffffff;
+}
+
+* {
+    box-sizing: border-box; /* Prevents padding from breaking screen widths */
+}
+
+body { 
+    background: var(--bg); 
+    color: var(--text); 
+    font-family: 'JetBrains Mono', monospace; 
+    margin: 0; 
+}
+
+/* Navbar */
+.navbar { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    padding: 1.5rem 2rem; 
+    border-bottom: var(--border); 
+    gap: 1rem;
+}
+
+.brand {
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.status-pill { 
+    font-size: 0.8rem; 
+    color: var(--accent); 
+}
+
+.btn-neo { 
+    background: transparent; 
+    border: 2px solid var(--text); 
+    color: var(--text); 
+    padding: 0.5rem 1rem; 
+    font-family: inherit;
+    cursor: pointer; 
+    transition: 0.3s; 
+    white-space: nowrap; /* Keeps button text on one line */
+}
+.btn-neo:hover { background: var(--text); color: var(--bg); }
+
+/* Responsive Bento Grid */
+.bento-grid {
+    display: grid;
+    /* Automatically adjusts from 3 columns down to 2 or 1 based on width */
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+    padding: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.cell {
+    background: var(--panel);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px); /* Safari/iOS support */
+    border: var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.cell h3 {
+    margin: 0;
+    font-size: 1rem;
+    opacity: 0.8;
+}
+
+.val { 
+    font-size: 1.5rem; 
+    margin: 0.5rem 0 0 0; 
+    font-weight: bold;
+}
+
+/* Flash Animations */
+.flash-green { border-color: var(--accent); animation: flash-green 0.8s; }
+.flash-red { border-color: var(--danger); animation: flash-red 0.8s; }
+
+@keyframes flash-green { 0% { background: rgba(14, 203, 129, 0.25); } 100% { background: var(--panel); } }
+@keyframes flash-red { 0% { background: rgba(239, 68, 68, 0.25); } 100% { background: var(--panel); } }
+
+/* --- MOBILE BREAKPOINT (Phones & Small Tablets) --- */
+@media (max-width: 640px) {
+    .navbar {
+        flex-wrap: wrap;
+        padding: 1rem;
+    }
+
+    .nav-right {
+        width: 100%;
+        justify-content: space-between;
+        border-top: var(--border);
+        padding-top: 0.75rem;
+        font-size: 0.85rem;
+    }
+
+    /* Hide the clock on very small screens so the status & button fit cleanly */
+    #live-clock {
+        display: none;
+    }
+
+    .btn-neo {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.8rem;
+    }
+
+    .bento-grid {
+        /* Switch to a compact 2-column grid on mobile */
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+        padding: 1rem;
+    }
+
+    .cell {
+        padding: 1rem;
+    }
+
+    .val {
+        font-size: 1.15rem; /* Prevents long prices from overflowing cards */
+    }
+}
+
+/* --- EXTRA SMALL PHONES (e.g., iPhone SE) --- */
+@media (max-width: 360px) {
+    .bento-grid {
+        grid-template-columns: 1fr; /* Stack 1 per row if screen is ultra-narrow */
+    }
+}

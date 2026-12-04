@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Live Crypto Terminal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="brand">NEXUS_</div>
+        <div class="nav-right">
+            <span class="status-pill">API Live: Binance Stream</span>
+            <span id="live-clock">00:00:00</span>
+            <button id="connectWallet" class="btn-neo">Connect Wallet</button>
+        </div>
+    </header>
+
+    <main class="bento-grid" id="crypto-grid">
+        <!-- Coin cards will be dynamically managed -->
+        <section class="cell stat-card" id="BTCUSDT"><h3>BTC</h3><p class="val">--</p></section>
+        <section class="cell stat-card" id="ETHUSDT"><h3>ETH</h3><p class="val">--</p></section>
+        <section class="cell stat-card" id="SOLUSDT"><h3>SOL</h3><p class="val">--</p></section>
+        <section class="cell stat-card" id="XRPUSDT"><h3>XRP</h3><p class="val">--</p></section>
+        <section class="cell stat-card" id="ADAUSDT"><h3>ADA</h3><p class="val">--</p></section>
+        <section class="cell stat-card" id="DOTUSDT"><h3>DOT</h3><p class="val">--</p></section>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

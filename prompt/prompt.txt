@@ -1,0 +1,31 @@
+To make your crypto dashboard fetch live, real-world cryptocurrency data with active price updates for major coins (like BTC, ETH, SOL, ADA, XRP, DOT, etc.), you can connect your client-side JavaScript directly to the Binance Public REST API (which requires no API keys).
+
+Copy and paste the prompt below into your AI assistant to update the project with a live-streaming multi-crypto ticker framework.
+
+Prompt to Copy and Paste:
+Please update the files in the "my-web-project" folder to replace simulated mock data with real-time, live cryptocurrency market prices using public APIs.
+
+Use your MCP tools to overwrite and update the following files:
+
+### 1. Expand the Bento Grid Layout (`index.html`)
+Overwrite `my-web-project/index.html` to include:
+- A expanded cryptocurrency tracking grid with cards/rows for top assets: **Bitcoin (BTC)**, **Ethereum (ETH)**, **Solana (SOL)**, **Ripple (XRP)**, **Cardano (ADA)**, and **Polkadot (DOT)**.
+- A live connection status indicator badge (e.g., "API Live: Binance Stream").
+- Clean HTML wrappers with explicit IDs for each coin so JavaScript can dynamically plug in live values.
+
+### 2. Refine Styles for Live Visual Ticks (`css/style.css`)
+Overwrite `my-web-project/css/style.css` to add:
+- Smooth animation keyframes for price flash notifications (`@keyframes flash-green` and `@keyframes flash-red`) that briefly illuminate background borders when a price ticks up or down.
+- Polished table/grid layouts matching the dark obsidian theme, emphasizing legibility for fast-changing numbers.
+
+### 3. Implement Live API Polling & Dynamic Updates (`js/script.js`)
+Overwrite `my-web-project/js/script.js` with production-grade vanilla JavaScript that fetches live data:
+- Write an asynchronous function that queries the public Binance ticker API (`https://api.binance.com/api/v3/ticker/price`) for symbols: `BTCUSDT`, `ETHUSDT`, `SOLUSDT`, `XRPUSDT`, `ADAUSDT`, and `DOTUSDT`.
+- Set up a robust `setInterval` loop (e.g., every 3 to 5 seconds) to fetch fresh prices automatically.
+- Compare incoming prices with previous stored states, dynamically injecting green or red text color changes and triggering flash highlights whenever a value updates.
+- Keep the interactive "Connect Wallet" simulated Web3 connection button fully functional.
+
+### 4. Verify Docker Configuration (`Dockerfile`)
+Ensure `my-web-project/Dockerfile` correctly packages the static web root for Nginx deployment.
+
+Confirm once all files have been updated with live API integration
